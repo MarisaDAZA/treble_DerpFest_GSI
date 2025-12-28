@@ -1,0 +1,30 @@
+From 320f15b10847f0579083a2928762bc17b1234e73 Mon Sep 17 00:00:00 2001
+From: ChonDoit <thphantomblog@gmail.com>
+Date: Thu, 28 Mar 2024 13:52:15 -0300
+Subject: [PATCH 3/4] Inherit call phh_gsi.mk
+
+Change-Id: I1966ddfdba5bba3ccc310bc1307b4384f019ddc1
+---
+ config/common.mk | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/config/common.mk b/config/common.mk
+index 3eed723..6e4f18a 100644
+--- a/config/common.mk
++++ b/config/common.mk
+@@ -1,6 +1,12 @@
+ # Allow vendor/extra to override any property by setting it first
+ $(call inherit-product-if-exists, vendor/extra/product.mk)
+ 
++# PHH GSI
++$(call inherit-product, vendor/derp/config/phh_gsi.mk)
++
++# Set Bootanimation at 1080P
++TARGET_BOOT_ANIMATION_RES := 1080
++
+ PRODUCT_BRAND ?= DerpFest
+ 
+ PRODUCT_BUILD_PROP_OVERRIDES += BUILD_UTC_DATE=0
+-- 
+2.50.1 (Apple Git-155)
+

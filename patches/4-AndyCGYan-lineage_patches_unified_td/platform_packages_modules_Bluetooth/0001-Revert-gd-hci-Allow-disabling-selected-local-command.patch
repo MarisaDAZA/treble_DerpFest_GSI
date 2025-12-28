@@ -1,0 +1,51 @@
+From a73fe19289592c1a4d98487b0a8363feb225a1da Mon Sep 17 00:00:00 2001
+From: Andy CrossGate Yan <GeForce8800Ultra@gmail.com>
+Date: Sun, 13 Aug 2023 16:00:17 +0800
+Subject: [PATCH] Revert "gd: hci: Allow disabling selected local commands"
+
+This reverts commit 2b932ba1ef8d2cafde548d7efa2c977a21eb0547.
+---
+ system/gd/hci/controller.cc | 13 -------------
+ 1 file changed, 13 deletions(-)
+
+diff --git a/system/gd/hci/controller.cc b/system/gd/hci/controller.cc
+index 759fec9..f50cc35 100644
+--- a/system/gd/hci/controller.cc
++++ b/system/gd/hci/controller.cc
+@@ -17,7 +17,6 @@
+ #include "hci/controller.h"
+ 
+ #include <base/strings/string_split.h>
+-#include <android-base/strings.h>
+ #include <future>
+ #include <memory>
+ #include <string>
+@@ -33,9 +32,6 @@ using bluetooth::os::GetSystemProperty;
+ namespace bluetooth {
+ namespace hci {
+ 
+-static const char kPropertyDisabledCommands[] =
+-    "bluetooth.hci.disabled_commands";
+-
+ using os::Handler;
+ 
+ struct Controller::impl {
+@@ -283,15 +279,6 @@ struct Controller::impl {
+     }
+ 
+     local_supported_commands_ = local_commands;
+-
+-    if (auto disabledCommands = os::GetSystemProperty(kPropertyDisabledCommands)) {
+-      for (const auto& command : android::base::Split(*disabledCommands, ",")) {
+-        uint16_t index = std::stoi(command);
+-        uint16_t byte_index = index / 10;
+-        uint16_t bit_index = index % 10;
+-        local_supported_commands_[byte_index] &= ~(1 << bit_index);
+-      }
+-    }
+   }
+ 
+   void read_local_extended_features_complete_handler(std::promise<void> promise, CommandCompleteView view) {
+-- 
+2.47.3
+

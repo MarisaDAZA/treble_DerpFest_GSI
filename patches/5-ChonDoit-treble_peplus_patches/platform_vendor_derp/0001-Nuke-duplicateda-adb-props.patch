@@ -1,0 +1,30 @@
+From a04c223ff0d941dedb33e2ebdf547e3e76f75ca5 Mon Sep 17 00:00:00 2001
+From: ChonDoit <thphantomblog@gmail.com>
+Date: Thu, 28 Mar 2024 13:50:53 -0300
+Subject: [PATCH 1/4] Nuke duplicateda adb props
+
+Change-Id: I746996b71d27067ab46fa8687f2ee27acc247f61
+---
+ config/common.mk | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/config/common.mk b/config/common.mk
+index 227b289..3eed723 100644
+--- a/config/common.mk
++++ b/config/common.mk
+@@ -16,12 +16,6 @@ endif
+ ifeq ($(TARGET_BUILD_VARIANT),eng)
+ # Disable ADB authentication
+ PRODUCT_SYSTEM_PROPERTIES += ro.adb.secure=0
+-else
+-# Enable ADB authentication
+-#PRODUCT_SYSTEM_PROPERTIES += ro.adb.secure=1
+-
+-# Disable extra StrictMode features on all non-engineering builds
+-PRODUCT_SYSTEM_PROPERTIES += persist.sys.strictmode.disable=true
+ endif
+ 
+ # Backup Tool
+-- 
+2.50.1 (Apple Git-155)
+

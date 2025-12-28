@@ -1,0 +1,75 @@
+From 1ae45024a7845d992d9777401ea7b602ea44a122 Mon Sep 17 00:00:00 2001
+From: Andy CrossGate Yan <GeForce8800Ultra@gmail.com>
+Date: Mon, 15 Jul 2024 22:30:54 +0800
+Subject: [PATCH 3/5] treble: Remove Securize (1/2)
+
+Leave this Play Integrity mess to the professionals
+
+Change-Id: Ic4ef0512d8b555b85e7497464a07913101fcc819
+---
+ files/ota.sh    |  3 ---
+ phh-securize.sh | 38 --------------------------------------
+ 2 files changed, 41 deletions(-)
+ delete mode 100644 phh-securize.sh
+
+diff --git a/files/ota.sh b/files/ota.sh
+index a43ce81..78fea95 100644
+--- a/files/ota.sh
++++ b/files/ota.sh
+@@ -8,9 +8,6 @@ if ! [ "$(getprop ro.boot.dynamic_partitions)" = true ];then
+ fi
+ 
+ flavor=$(getprop ro.product.product.name)
+-if [ -f /system/phh/secure ];then
+-	flavor=${flavor}-secure
+-fi
+ nextVersion=$(curl --silent -L https://raw.githubusercontent.com/phhusson/treble_experimentations/master/ota/squeak/$flavor/date)
+ if [ -z "$nextVersion" ];then
+     echo "Couldn't find any OTA for $flavor"
+diff --git a/phh-securize.sh b/phh-securize.sh
+deleted file mode 100644
+index 80b46d7..0000000
+--- a/phh-securize.sh
++++ /dev/null
+@@ -1,38 +0,0 @@
+-#!/system/bin/sh
+-
+-if [ -e /system/bin/magisk ]
+-then
+-    # remove bind-mount of phh-su overriding /system/bin/su -> ./magisk
+-    umount -l /system/bin/magisk
+-    # we need to modify the real system partition
+-    MAGISK_MIRROR="$(magisk --path)/.magisk/mirror"
+-    SYSTEM=$MAGISK_MIRROR/system
+-    MOUNTPOINT_LIST="$MAGISK_MIRROR/system_root $MAGISK_MIRROR/system"
+-else
+-    SYSTEM=/system
+-    MOUNTPOINT_LIST="/system /"
+-fi
+-
+-# remove bind-mount of phh-su (preventing $SYSTEM/xbin/su to be removed)
+-umount -l /system/xbin/su
+-
+-for MOUNTPOINT in $MOUNTPOINT_LIST
+-do
+-    [ -d $MOUNTPOINT ] && mountpoint -q $MOUNTPOINT && break
+-done
+-
+-mount -o remount,rw $MOUNTPOINT
+-remount
+-
+-touch $SYSTEM/phh/secure
+-rm $SYSTEM/xbin/su
+-rm $SYSTEM/bin/phh-su
+-rm $SYSTEM/etc/init/su.rc
+-rm $SYSTEM/bin/phh-securize.sh
+-rm -Rf $SYSTEM/{app,priv-app}/me.phh.superuser/
+-rm -Rf /data/su || true
+-mount -o remount,ro $MOUNTPOINT
+-sync
+-mkdir /metadata/phh
+-touch /metadata/phh/secure
+-reboot
+-- 
+2.50.1 (Apple Git-155)
+

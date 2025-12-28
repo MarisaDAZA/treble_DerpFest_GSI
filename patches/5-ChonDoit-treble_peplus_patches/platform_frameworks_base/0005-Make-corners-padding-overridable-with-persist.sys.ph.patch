@@ -1,0 +1,36 @@
+From aa796898876589134e17d3551aa8002296e448fd Mon Sep 17 00:00:00 2001
+From: ChonDoit <thphantomblog@gmail.com>
+Date: Thu, 10 Aug 2023 01:45:58 +0000
+Subject: [PATCH 05/12] Make corners padding overridable with
+ persist.sys.phh.rounded_corners_padding
+
+---
+ .../src/com/android/systemui/shade/ShadeHeaderController.kt  | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/packages/SystemUI/src/com/android/systemui/shade/ShadeHeaderController.kt b/packages/SystemUI/src/com/android/systemui/shade/ShadeHeaderController.kt
+index 85e7bb7a..da450dcb 100644
+--- a/packages/SystemUI/src/com/android/systemui/shade/ShadeHeaderController.kt
++++ b/packages/SystemUI/src/com/android/systemui/shade/ShadeHeaderController.kt
+@@ -27,6 +27,7 @@ import android.content.res.Configuration
+ import android.graphics.Color
+ import android.net.Uri
+ import android.os.Bundle
++import android.os.SystemProperties
+ import android.os.Trace
+ import android.os.Trace.TRACE_TAG_APP
+ import android.os.UserHandle;
+@@ -454,7 +455,9 @@ constructor(
+         val cutoutLeft = sbInsets.first + sbPaddingLeft
+         val cutoutRight = sbInsets.second + sbPaddingRight
+         val hasCornerCutout: Boolean = insetsProvider.currentRotationHasCornerCutout()
+-        roundedCorners = resources.getDimensionPixelSize(R.dimen.rounded_corner_content_padding)
++        roundedCorners = SystemProperties.getInt("persist.sys.phh.rounded_corners_padding", -1);
++        if(roundedCorners == -1)
++            roundedCorners = resources.getDimensionPixelSize(R.dimen.rounded_corner_content_padding)
+         statusBarPaddingStart = resources.getDimensionPixelSize(R.dimen.status_bar_padding_start)
+         statusBarPaddingEnd = resources.getDimensionPixelSize(R.dimen.status_bar_padding_end)
+         updateQQSPaddings()
+-- 
+2.47.3
+

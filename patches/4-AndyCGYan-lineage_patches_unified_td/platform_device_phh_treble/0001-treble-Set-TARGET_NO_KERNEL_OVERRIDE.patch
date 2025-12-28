@@ -1,0 +1,25 @@
+From 44b149ac754fb5f3a5b6961518e3da27a6462934 Mon Sep 17 00:00:00 2001
+From: Andy CrossGate Yan <GeForce8800Ultra@gmail.com>
+Date: Wed, 20 Oct 2021 11:30:25 +0000
+Subject: [PATCH 1/5] treble: Set TARGET_NO_KERNEL_OVERRIDE
+
+Taken from Lineage generic targets - skips building kernel cleanly
+
+Change-Id: Id71d3a3aed56fd4e815a64ef4191b125fc5026ce
+---
+ board-base.mk | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/board-base.mk b/board-base.mk
+index d6043e5..5dd41d3 100644
+--- a/board-base.mk
++++ b/board-base.mk
+@@ -13,3 +13,5 @@ BOARD_ROOT_EXTRA_SYMLINKS := $(filter-out $(BOARD_ROOT_EXTRA_SYMLINKS),/mnt/vend
+ 
+ BOARD_EXT4_SHARE_DUP_BLOCKS := true
+ BUILD_BROKEN_DUP_RULES := true
++
++TARGET_NO_KERNEL_OVERRIDE := true
+-- 
+2.50.1 (Apple Git-155)
+

@@ -1,0 +1,79 @@
+From 9eff7d1836bf092f0b180451b17652c37fe1beeb Mon Sep 17 00:00:00 2001
+From: BoNic <BoNio9527@gmaul.com>
+Date: Sun, 17 Dec 2023 11:38:32 +0800
+Subject: [PATCH] Use-App-icon-for-per-app-volume
+
+---
+ .../systemui/volume/VolumeDialogImpl.java     | 23 ++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
+
+diff --git a/packages/SystemUI/src/com/android/systemui/volume/VolumeDialogImpl.java b/packages/SystemUI/src/com/android/systemui/volume/VolumeDialogImpl.java
+index 0049f89c..3db8d836 100644
+--- a/packages/SystemUI/src/com/android/systemui/volume/VolumeDialogImpl.java
++++ b/packages/SystemUI/src/com/android/systemui/volume/VolumeDialogImpl.java
+@@ -272,6 +272,7 @@ public class VolumeDialogImpl implements VolumeDialog, Dumpable,
+     private ImageButton mSettingsIcon;
+     private View mAppVolumeView;
+     private ImageButton mAppVolumeIcon;
++    private String mAppVolumeActivePackageName;
+     private View mExpandRowsView;
+     private ExpandableIndicator mExpandRows;
+     private FrameLayout mZenIcon;
+@@ -1413,19 +1414,32 @@ public class VolumeDialogImpl implements VolumeDialog, Dumpable,
+         ContentResolver cr = mContext.getContentResolver();
+         int showAppVolume = Settings.System.getInt(cr, Settings.System.SHOW_APP_VOLUME, 0);
+         boolean ret = showAppVolume == 1;
++        mAppVolumeActivePackageName = null;
+         if (ret) {
+             ret = false;
+             AudioManager audioManager = mController.getAudioManager();
+             for (AppVolume av : audioManager.listAppVolumes()) {
+                 if (av.isActive()) {
+                     ret = true;
+-            break;
++                    mAppVolumeActivePackageName = av.getPackageName();
++                    break;
+                 }
+             }
+         }
+         return ret;
+     }
+ 
++    private Drawable getApplicationIcon(String packageName) {
++        PackageManager pm = mContext.getPackageManager();
++        Drawable icon = null;
++        try {
++            icon = pm.getApplicationIcon(packageName);
++        } catch (Exception e) {
++            // nothing to do
++        }
++        return icon;
++    }
++
+     public void initAppVolumeH() {
+         if (mAppVolumeView != null) {
+             mAppVolumeView.setVisibility(shouldShowAppVolume() ? VISIBLE : GONE);
+@@ -1439,6 +1453,12 @@ public class VolumeDialogImpl implements VolumeDialog, Dumpable,
+                 Dependency.get(ActivityStarter.class).startActivity(intent,
+                         true /* dismissShade */);
+             });
++            Drawable icon = mAppVolumeActivePackageName != null ?
++                getApplicationIcon(mAppVolumeActivePackageName) : null;
++            if (icon != null) {
++                mAppVolumeIcon.setImageTintList(null);
++                mAppVolumeIcon.setScaleType(ImageView.ScaleType.FIT_CENTER);
++                mAppVolumeIcon.setImageDrawable(icon);
+             mSettingsIcon.setOnLongClickListener(new View.OnLongClickListener() {
+                 @Override
+                 public boolean onLongClick(View v) {
+@@ -1449,6 +1469,7 @@ public class VolumeDialogImpl implements VolumeDialog, Dumpable,
+                     return true;
+                 }
+             });
++            }
+         }
+     }
+ 
+-- 
+2.50.1 (Apple Git-155)
+

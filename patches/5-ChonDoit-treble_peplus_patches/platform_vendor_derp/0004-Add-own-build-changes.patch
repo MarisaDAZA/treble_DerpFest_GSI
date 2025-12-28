@@ -1,0 +1,53 @@
+From 6b875a3bb17cd5391779794c09026800db5f3a51 Mon Sep 17 00:00:00 2001
+From: ChonDoit <thphantomblog@gmail.com>
+Date: Sun, 24 Mar 2024 11:17:00 -0300
+Subject: [PATCH 4/4] Add own build changes
+
+Change-Id: I1f94f015d19d515d24f6910d4da60551da7c0a21
+---
+ config/phh_gsi.mk | 33 +++++++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 config/phh_gsi.mk
+
+diff --git a/config/phh_gsi.mk b/config/phh_gsi.mk
+new file mode 100644
+index 0000000..333fbac
+--- /dev/null
++++ b/config/phh_gsi.mk
+@@ -0,0 +1,33 @@
++# Don't Build Kernel
++TARGET_NO_KERNEL_OVERRIDE := true
++
++# Use CCache
++USE_CCACHE := true
++
++# Build APN
++PRODUCT_PACKAGES += apns-conf.xml
++
++PRODUCT_SYSTEM_DEFAULT_PROPERTIES += persist.sys.phh.buildvariant=Gapps
++#PRODUCT_SYSTEM_DEFAULT_PROPERTIES += persist.sys.phh.buildvariant=Gapps-Secure
++#PRODUCT_SYSTEM_DEFAULT_PROPERTIES += persist.sys.phh.buildvariant=Slim
++#PRODUCT_SYSTEM_DEFAULT_PROPERTIES += persist.sys.phh.buildvariant=Slim-Secure
++        
++PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
++    persist.sys.binary_xml=false \
++    dalvik.vm.dex2oat64.enabled=true \
++    ro.system.ota.json_url=https://raw.githubusercontent.com/MarisaDAZA/treble_DerpFest_GSI/13/ota.json
++
++# PPU Spoof
++PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
++    persist.sys.spoof.product=sailfish \
++    persist.sys.spoof.device=sailfish \
++    persist.sys.spoof.manufacturer=Google \
++    persist.sys.spoof.brand=google \
++    persist.sys.spoof.model=Pixel \
++    persist.sys.spoof.fingerprint=google/sailfish/sailfish:8.1.0/OPM1.171019.011/4448085:user/release-keys \
++    persist.sys.spoof.security_patch=2017-12-05 \
++    persist.sys.spoof.first_api_level=25 \
++    persist.sys.spoof.id=OPM1.171019.011 \
++    persist.sys.spoof.incremental=4448085 \
++    persist.sys.spoof.type=user \
++    persist.sys.spoof.tags=release-keys
+-- 
+2.50.1 (Apple Git-155)
+

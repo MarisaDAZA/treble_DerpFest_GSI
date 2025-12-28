@@ -1,0 +1,31 @@
+From 8dd2c678ed043b0bc9771bc252ba362cb2818a7b Mon Sep 17 00:00:00 2001
+From: BoNic <BoNio9527@gmaul.com>
+Date: Mon, 18 Dec 2023 22:03:57 +0800
+Subject: [PATCH] Force-PHH-updater-as-the-default-updater
+
+---
+ res/values/derp_strings.xml | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/res/values/derp_strings.xml b/res/values/derp_strings.xml
+index c3e69c5..e7ed234 100644
+--- a/res/values/derp_strings.xml
++++ b/res/values/derp_strings.xml
+@@ -25,10 +25,10 @@
+     <string name="maintainer_telegram" translatable="false">https://t.me/DerpFestAOSP</string>
+ 
+     <!-- DerpFest Updater -->
+-    <string name="update_settings_title">DerpFest Updater</string>
+-    <string name="update_settings_summary">Check for the latest version of DerpFest</string>
+-    <string name="update_package" translatable="false">org.lineageos.updater</string>
+-    <string name="update_activity" translatable="false">org.lineageos.updater.UpdatesActivity</string>
++    <string name="update_settings_title">PHH Updater</string>
++    <string name="update_settings_summary">Check for the latest version of the GSI</string>
++    <string name="update_package" translatable="false">me.phh.treble.app</string>
++    <string name="update_activity" translatable="false">me.phh.treble.app.UpdaterActivity</string>
+ 
+     <!-- Summary text for system preference tile, showing important setting items under system setting [CHAR LIMIT=NONE]-->
+     <string name="system_dashboard_custom_summary">Languages, gestures, updater, time, backup</string>
+-- 
+2.50.1 (Apple Git-155)
+

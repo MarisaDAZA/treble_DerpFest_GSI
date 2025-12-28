@@ -1,0 +1,32 @@
+From a34a4890210f1e32c9e49e8c83dea77a6f98c731 Mon Sep 17 00:00:00 2001
+From: Andy CrossGate Yan <GeForce8800Ultra@gmail.com>
+Date: Mon, 15 Jul 2024 22:14:09 +0800
+Subject: [PATCH] Remove Securize (2/2)
+
+Leave this Play Integrity mess to the professionals
+
+Change-Id: I36abaea9714ccdd5680be88e771143eee2a170cd
+---
+ app/src/main/res/xml/pref_misc.xml | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/app/src/main/res/xml/pref_misc.xml b/app/src/main/res/xml/pref_misc.xml
+index bb46832..b5e8c72 100644
+--- a/app/src/main/res/xml/pref_misc.xml
++++ b/app/src/main/res/xml/pref_misc.xml
+@@ -208,8 +208,10 @@
+             android:entryValues="@array/pref_misc_fod_color_values"
+             android:key="key_misc_fod_color"
+             android:title="Under-display fp color" />
+-        <Preference android:title="Securize"
+-            android:key="key_misc_securize" />
++        <Preference
++            android:enabled="false"
++            android:title="Securize"
++            android:summary="Unsupported - please try other methods\n(e.g. PlayIntegrityFix module)" />
+         <SwitchPreference
+             android:defaultValue="false"
+             android:key="key_misc_secure_adb"
+-- 
+2.50.1 (Apple Git-155)
+

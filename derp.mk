@@ -8,8 +8,6 @@ $(call inherit-product, device/derp/sepolicy/common/sepolicy.mk)
 TARGET_HAS_FUSEBLK_SEPOLICY_ON_VENDOR := true
 TARGET_USES_PREBUILT_VENDOR_SEPOLICY := true
 SELINUX_IGNORE_NEVERALLOWS := true
-BOARD_EXT4_SHARE_DUP_BLOCKS := true
-BUILD_BROKEN_DUP_RULES := true
 
 TARGET_NO_KERNEL_OVERRIDE := true
 TARGET_NO_KERNEL_IMAGE := true
@@ -20,4 +18,4 @@ EXTRA_UDFPS_ANIMATIONS := true
 USE_LEGACY_BOOTANIMATION := false
 
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
-    ro.system.ota.json_url=https://raw.githubusercontent.com/KoysX/treble_DerpFest_GSI/13/ota.json
+    ro.system.ota.json_url=https://raw.githubusercontent.com/MarisaDAZA/treble_DerpFest_GSI/13/ota.json

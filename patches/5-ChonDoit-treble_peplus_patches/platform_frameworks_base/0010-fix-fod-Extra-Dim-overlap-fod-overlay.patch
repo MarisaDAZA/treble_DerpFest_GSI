@@ -1,0 +1,86 @@
+From a64dcb91fe3f1af01e035665d2b1eb4bc36be687 Mon Sep 17 00:00:00 2001
+From: MrHereAndThere <38396158+boydaihungst@users.noreply.github.com>
+Date: Fri, 17 Nov 2023 09:22:29 +0700
+Subject: [PATCH 10/12] fix(fod): Extra Dim overlap fod overlay
+
+Extra Dim will set display panel brightness to lowest value possible, which will also effect FOD overlay.
+---
+ .../systemui/biometrics/UdfpsController.java  | 20 ++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsController.java b/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsController.java
+index f1982393..01753650 100644
+--- a/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsController.java
++++ b/packages/SystemUI/src/com/android/systemui/biometrics/UdfpsController.java
+@@ -43,6 +43,7 @@ import android.hardware.fingerprint.FingerprintSensorPropertiesInternal;
+ import android.hardware.fingerprint.IUdfpsOverlayController;
+ import android.hardware.fingerprint.IUdfpsOverlayControllerCallback;
+ import android.hardware.fingerprint.FingerprintSensorPropertiesInternal;
++import android.hardware.display.ColorDisplayManager;
+ import android.net.Uri;
+ import android.os.Handler;
+ import android.os.PowerManager;
+@@ -173,6 +174,8 @@ public class UdfpsController implements DozeReceiver, Dumpable {
+     @Nullable private final TouchProcessor mTouchProcessor;
+     @NonNull private final AlternateBouncerInteractor mAlternateBouncerInteractor;
+     @NonNull private final SecureSettings mSecureSettings;
++    @NonNull private final ColorDisplayManager mColorDisplayManager;
++    private boolean mIgnoreExtraDim;
+ 
+     // Currently the UdfpsController supports a single UDFPS sensor. If devices have multiple
+     // sensors, this, in addition to a lot of the code here, will be updated.
+@@ -821,7 +824,8 @@ public class UdfpsController implements DozeReceiver, Dumpable {
+             @NonNull PrimaryBouncerInteractor primaryBouncerInteractor,
+             @NonNull SinglePointerTouchProcessor singlePointerTouchProcessor,
+             @NonNull AlternateBouncerInteractor alternateBouncerInteractor,
+-            @NonNull SecureSettings secureSettings) {
++            @NonNull SecureSettings secureSettings,
++	        @NonNull ColorDisplayManager colorDisplayManager) {
+         mContext = context;
+         mExecution = execution;
+         mVibrator = vibrator;
+@@ -858,6 +862,7 @@ public class UdfpsController implements DozeReceiver, Dumpable {
+         mPrimaryBouncerInteractor = primaryBouncerInteractor;
+         mAlternateBouncerInteractor = alternateBouncerInteractor;
+         mSecureSettings = secureSettings;
++        mColorDisplayManager = colorDisplayManager;
+ 
+         mTouchProcessor = mFeatureFlags.isEnabled(Flags.UDFPS_NEW_TOUCH_DETECTION)
+                 ? singlePointerTouchProcessor : null;
+@@ -962,6 +967,11 @@ public class UdfpsController implements DozeReceiver, Dumpable {
+         mFrameworkDimming = mContext.getResources().getBoolean(R.bool.config_udfpsFrameworkDimming);
+         parseBrightnessAlphaArray();
+ 
++    	mIgnoreExtraDim = mColorDisplayManager.isReduceBrightColorsActivated();
++        if (mIgnoreExtraDim) {
++            Log.d(TAG, "Current extra dim state (showUdfpsOverlay): " + mIgnoreExtraDim);
++        }
++
+         mOverlay = overlay;
+         final int requestReason = overlay.getRequestReason();
+ 
+@@ -1223,6 +1233,10 @@ public class UdfpsController implements DozeReceiver, Dumpable {
+             return;
+         }
+         if (isOptical()) {
++    	    if (mIgnoreExtraDim) {
++                mColorDisplayManager.setReduceBrightColorsActivated(false);
++                Log.d(TAG, "Extra dim disabled");
++            }
+             mLatencyTracker.onActionStart(LatencyTracker.ACTION_UDFPS_ILLUMINATE);
+         }
+         // Refresh screen timeout and boost process priority if possible.
+@@ -1235,6 +1249,10 @@ public class UdfpsController implements DozeReceiver, Dumpable {
+             if (!mKeyguardUpdateMonitor.isFaceDetectionRunning()) {
+                 mKeyguardUpdateMonitor.requestFaceAuth(FaceAuthApiRequestReason.UDFPS_POINTER_DOWN);
+             }
++        }
++	    if (mIgnoreExtraDim && isOptical()) {
++            mColorDisplayManager.setReduceBrightColorsActivated(true);
++            Log.d(TAG, "Extra dim restored");
+         }
+         if (mAlternateTouchProvider != null) {
+             mBiometricExecutor.execute(() -> {
+-- 
+2.47.3
+

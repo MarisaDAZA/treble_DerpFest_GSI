@@ -1,0 +1,30 @@
+From fd1e1a2e0c4e9698e5eb30b916696895652dd8ec Mon Sep 17 00:00:00 2001
+From: Andy CrossGate Yan <GeForce8800Ultra@gmail.com>
+Date: Thu, 5 Sep 2019 02:08:22 +0000
+Subject: [PATCH 2/5] vendor_lineage: Log privapp-permissions whitelist
+ violations instead
+
+Change-Id: I49dba61f332253e291a65e79ca70d9a07d45bb07
+---
+ config/common.mk | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/config/common.mk b/config/common.mk
+index e3bef0c..68823b2 100644
+--- a/config/common.mk
++++ b/config/common.mk
+@@ -68,9 +68,9 @@ PRODUCT_COPY_FILES += \
+ PRODUCT_COPY_FILES += \
+     frameworks/base/data/keyboards/Vendor_045e_Product_028e.kl:$(TARGET_COPY_OUT_PRODUCT)/usr/keylayout/Vendor_045e_Product_0719.kl
+ 
+-# Enforce privapp-permissions whitelist
++# Log privapp-permissions whitelist violations
+ PRODUCT_SYSTEM_PROPERTIES += \
+-    ro.control_privapp_permissions=enforce
++    ro.control_privapp_permissions=log
+ 
+ # Support many users/work profiles
+ #PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+-- 
+2.47.3
+

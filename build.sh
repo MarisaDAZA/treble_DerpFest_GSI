@@ -29,7 +29,7 @@ initRepos() {
 
 syncRepos() {
     echo "--> Syncing repos"
-    repo sync -c --force-sync --optimized-fetch --no-tags --no-clone-bundle --prune -j8
+    repo sync -c --force-sync --optimized-fetch --no-tags --no-clone-bundle --prune -j6
     echo
 }
 
@@ -73,8 +73,8 @@ buildTrebleApp() {
 buildGappsVariant() {
     echo "--> Building treble_arm64_bgN"
     lunch treble_arm64_bgN-userdebug
-    make -j$(nproc --all) installclean
-    make -j$(nproc --all) systemimage
+    make installclean
+    WITHOUT_CHECK_API=true make -j$(nproc --all) systemimage
     mv $OUT/system.img $BD/system-treble_arm64_bgN.img
     echo
 }
