@@ -1,7 +1,7 @@
-From f4bcdda52c576c31b364abadb9c9b2ae01c52261 Mon Sep 17 00:00:00 2001
-From: KoysX <2685697179b@gmail.com>
-Date: Sun, 6 Aug 2023 10:19:58 +0800
-Subject: [PATCH] Every-voldmanaged-storage-is-adoptable
+From 7f3a0628b2f54caeea2a166102c112a9524d7cfd Mon Sep 17 00:00:00 2001
+From: Pierre-Hugues Husson <phh@phh.me>
+Date: Wed, 11 Mar 2020 14:02:35 +0100
+Subject: [PATCH 5/5] Every voldmanaged storage is adoptable
 
 ---
  main.cpp | 2 +-
@@ -21,5 +21,5 @@ index 5b1bdf7..e33570b 100644
                  configs->has_adoptable = true;
              }
 -- 
-2.34.1
+2.50.1 (Apple Git-155)
 

@@ -1,7 +1,7 @@
-From e66c2ec6e99f1797b39ba05e145ca5a41f7f7ffd Mon Sep 17 00:00:00 2001
+From 538e2f5c03d73bfea35e83a363c3e09c2275531b Mon Sep 17 00:00:00 2001
 From: Peter Cai <peter@typeblog.net>
 Date: Wed, 1 Jun 2022 16:56:20 -0400
-Subject: [PATCH 07/39] Implement a persistent property to override the default
+Subject: [PATCH 07/42] Implement a persistent property to override the default
  primary camera (0)
 
 Change-Id: I49b45d00bf71d7932591b3516d49a680e1b6568b
@@ -11,10 +11,10 @@ Change-Id: I49b45d00bf71d7932591b3516d49a680e1b6568b
  2 files changed, 14 insertions(+)
 
 diff --git a/core/java/android/hardware/Camera.java b/core/java/android/hardware/Camera.java
-index 5291d2b73891..9231533a3cd5 100644
+index 46f49a13..504c9694 100644
 --- a/core/java/android/hardware/Camera.java
 +++ b/core/java/android/hardware/Camera.java
-@@ -422,6 +422,11 @@ public class Camera {
+@@ -455,6 +455,11 @@ public class Camera {
       * @see #open(int)
       */
      public static Camera open() {
@@ -27,10 +27,10 @@ index 5291d2b73891..9231533a3cd5 100644
          CameraInfo cameraInfo = new CameraInfo();
          for (int i = 0; i < numberOfCameras; i++) {
 diff --git a/core/java/android/hardware/camera2/CameraManager.java b/core/java/android/hardware/camera2/CameraManager.java
-index be99f0fefee7..7177dfe74182 100644
+index 7c4e16fe..59afe475 100644
 --- a/core/java/android/hardware/camera2/CameraManager.java
 +++ b/core/java/android/hardware/camera2/CameraManager.java
-@@ -1785,6 +1785,15 @@ public final class CameraManager {
+@@ -1832,6 +1832,15 @@ public final class CameraManager {
                          }
                      }});
  
@@ -47,5 +47,5 @@ index be99f0fefee7..7177dfe74182 100644
  
          public static boolean cameraStatusesContains(CameraStatus[] cameraStatuses, String id) {
 -- 
-2.25.1
+2.47.3
 

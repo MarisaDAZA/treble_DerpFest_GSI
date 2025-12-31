@@ -1,0 +1,27 @@
+From 5220a582efaade1fd578fd78c0030bbd31be7a3a Mon Sep 17 00:00:00 2001
+From: MarisaDAZA <1710978922@qq.com>
+Date: Sun, 28 Dec 2025 22:34:29 +0000
+Subject: [PATCH] Change maintainer name
+
+---
+ res/values/derp_strings.xml | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/res/values/derp_strings.xml b/res/values/derp_strings.xml
+index 3d41bc8..7c78fa9 100644
+--- a/res/values/derp_strings.xml
++++ b/res/values/derp_strings.xml
+@@ -21,8 +21,8 @@
+ 
+     <!-- DerpFest maintainer -->
+     <string name="maintainer">Maintainer</string>
+-    <string name="maintainer_name" translatable="false">KoysX</string>
+-    <string name="maintainer_telegram" translatable="false">https://github.com/KoysX/treble_DerpFest_GSI</string>
++    <string name="maintainer_name" translatable="false">MarisaDAZA</string>
++    <string name="maintainer_telegram" translatable="false">https://github.com/MarisaDAZA/treble_DerpFest_GSI</string>
+ 
+     <!-- DerpFest Updater -->
+     <string name="update_settings_title">DerpFest Updater</string>
+-- 
+2.50.1 (Apple Git-155)
+

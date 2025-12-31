@@ -1,4 +1,4 @@
-From cad0be943e66c3699978426224aa88fdccc76f57 Mon Sep 17 00:00:00 2001
+From 8317e655f6e9b03309081dee2592960b9a600131 Mon Sep 17 00:00:00 2001
 From: Raphael Mounier <mounierr07@gmail.com>
 Date: Sat, 6 Aug 2022 18:08:36 +0200
 Subject: [PATCH 03/42] Fix env empty string - ANDROID_STORAGE
@@ -9,7 +9,7 @@ Huawei hi6250 define in init.hi6250.rc ANDROID_STORAGE to "", so check empty str
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/core/java/android/os/Environment.java b/core/java/android/os/Environment.java
-index 5177cb4f8549..f593dc38bc1c 100644
+index 5177cb4f..f593dc38 100644
 --- a/core/java/android/os/Environment.java
 +++ b/core/java/android/os/Environment.java
 @@ -1471,7 +1471,7 @@ public class Environment {
@@ -22,5 +22,5 @@ index 5177cb4f8549..f593dc38bc1c 100644
  
      @NonNull
 -- 
-2.25.1
+2.47.3
 

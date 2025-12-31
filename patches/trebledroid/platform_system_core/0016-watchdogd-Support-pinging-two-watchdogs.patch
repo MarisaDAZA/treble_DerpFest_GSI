@@ -1,4 +1,4 @@
-From 7548ea22afb20933a3a6fc2c2ed8719269288177 Mon Sep 17 00:00:00 2001
+From 717767b2a0f4443ad2229db30c8176693c33d617 Mon Sep 17 00:00:00 2001
 From: Pierre-Hugues Husson <phh@phh.me>
 Date: Sat, 27 May 2023 05:36:21 -0400
 Subject: [PATCH 16/19] watchdogd: Support pinging two watchdogs
@@ -8,7 +8,7 @@ Subject: [PATCH 16/19] watchdogd: Support pinging two watchdogs
  1 file changed, 33 insertions(+)
 
 diff --git a/watchdogd/watchdogd.cpp b/watchdogd/watchdogd.cpp
-index 5dc41e6b8..69abb4e2b 100644
+index 5dc41e6..69abb4e 100644
 --- a/watchdogd/watchdogd.cpp
 +++ b/watchdogd/watchdogd.cpp
 @@ -20,12 +20,15 @@
@@ -74,5 +74,5 @@ index 5dc41e6b8..69abb4e2b 100644
      }
  }
 -- 
-2.25.1
+2.50.1 (Apple Git-155)
 
