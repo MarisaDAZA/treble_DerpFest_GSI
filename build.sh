@@ -2,10 +2,10 @@
 
 echo
 echo "--------------------------------------"
-echo "        DerpFest AOSP 13.0 Build    "
+echo "        DerpFest AOSP 13.0 Build      "
 echo "                 by                   "
-echo "                KoysX               "
-echo "        Origin author: ponces  "
+echo "              MarisaDAZA              "
+echo "     Origin author: KoysX & ponces    "
 echo "--------------------------------------"
 echo
 
@@ -99,7 +99,7 @@ generateOta() {
                 name="treble_arm64_bgN"
             fi
             size=$(wc -c $file | awk '{print $1}')
-            url="https://github.com/KoysX/treble_DerpFest_GSI/releases/download/$version/$filename"
+            url="https://github.com/MarisaDAZA/treble_DerpFest_GSI/releases/download/$version/$filename"
             json="${json} {\"name\": \"$name\",\"size\": \"$size\",\"url\": \"$url\"},"
         done
         json="${json%?}]}"

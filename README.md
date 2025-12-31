@@ -1,3 +1,20 @@
+# DerpFest AOSP GSI
+
+## Build
+To get started with building DerpFest AOSP GSI, you'll need to get familiar with [Git and Repo](https://source.android.com/source/using-repo.html) as well as [How to build a GSI](https://github.com/phhusson/treble_experimentations/wiki/How-to-build-a-GSI%3F).
+- Create a new working directory for your Pixel Experience build and navigate to it:
+    ```
+    mkdir derp; cd derp
+    ```
+- Clone this repo:
+    ```
+    git clone https://github.com/MarisaDAZA/treble_DerpFest_GSI.git
+    ```
+- Finally, start the build script:
+    ```
+    bash treble_DerpFest_GSI/build.sh
+    ```
+
 ## Credits
 These people have helped this project in some way or another, so they should be the ones who receive all the credit:
 - [DerpFest AOSP](https://github.com/DerpFest-AOSP/manifest)
@@ -5,3 +22,4 @@ These people have helped this project in some way or another, so they should be 
 - [AndyYan](https://github.com/AndyCGYan)
 - [Ponces](https://github.com/ponces)
 - [ChonDoit](https://github.com/ChonDoit)
+- [KoysX](https://github.com/KoysX)
