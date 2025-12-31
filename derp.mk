@@ -20,4 +20,4 @@ EXTRA_UDFPS_ANIMATIONS := true
 USE_LEGACY_BOOTANIMATION := false
 
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
-    ro.system.ota.json_url=https://raw.githubusercontent.com/KoysX/treble_DerpFest_GSI/13/ota.json
+    ro.system.ota.json_url=https://raw.githubusercontent.com/MarisaDAZA/treble_DerpFest_GSI/13/ota.json
